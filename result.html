@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登録企業一覧 - JobTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>登録企業一覧</h1>
+    <p>あなたが登録した企業の一覧です</p>
+  </header>
+
+  <main>
+    <table class="company-table">
+      <thead>
+        <tr>
+          <th>企業名</th>
+          <th>職種</th>
+          <th>応募日</th>
+          <th>ステータス</th>
+          <th>面接日</th>
+          <th>メモ</th>
+        </tr>
+      </thead>
+
+      <tbody id="resultTable">
+      
+      </tbody>
+    </table>
+
+    <br>
+    <a href="index.html">企業追加ページへ戻る</a>
+  </main>
+
+  <script>
+    function loadCompanies() {
+      const stored = JSON.parse(localStorage.getItem("companies") || "[]");
+      const table = document.getElementById("resultTable");
+      table.innerHTML = "";
+
+      stored.forEach(company => {
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>${company.name}</td>
+          <td>${company.jobType}</td>
+          <td>${company.applicationDate || "-"}</td>
+          <td>${company.status}</td>
+          <td>${company.interviewDate || "-"}</td>
+          <td>${company.memo || ""}</td>
+        `;
+
+        table.appendChild(tr);
+      });
+    }
+
+    loadCompanies();
+  </script>
+
+
+
+</body>
+</html>
